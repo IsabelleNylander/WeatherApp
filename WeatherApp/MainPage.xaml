@@ -1,0 +1,72 @@
+﻿<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:WeatherApp.ViewModels"
+             xmlns:conv="clr-namespace:WeatherApp.Converters"
+             x:Class="WeatherApp.MainPage">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <conv:WeatherIconConverter x:Key="WeatherIconConverter" />
+            <conv:StringNotEmptyConverter x:Key="StringNotEmptyConverter" />
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ContentPage.BindingContext>
+        <vm:WeatherViewModel />
+    </ContentPage.BindingContext>
+
+    <!--Design = Mjuk blå gradient bakrund!-->
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#81D4FA" Offset="0.0" />
+            <GradientStop Color="#B3E5FC" Offset="1.0" />
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <StackLayout Padding="20" Spacing="15">
+        <!--App-titel-->
+        <Label Text="Väder"
+               FontSize="32"
+               FontAttributes="Bold"
+               TextColor="White"
+               HorizontalOptions="Center"/>
+
+         <!--Stad-input-->
+        <Entry Placeholder="Ange stad"
+               Text="{Binding City}"
+                BackgroundColor="#E1F5FE"
+                TextColor="#00796B"/>
+
+        <!--Hämta väder-->
+        <Button Text="Hämta väder"
+                Command="{Binding FetchWeatherCommand}" 
+                BackgroundColor="#0288D1"
+                TextColor="White"
+                CornerRadius="10"
+                HeightRequest="50"
+                />
+
+        <!--<Button x:Name="CounterBtn" Text="Tryck här" Clicked="OnCounterClicked"/>-->
+        
+        <!--Felmeddelande-->
+        <Label Text="{Binding ErrorMessage}"
+               TextColor="Red"
+                FontAttributes="Bold"
+                HorizontalOptions="Center"
+                Padding="5"
+               IsVisible="{Binding ErrorMessage, Converter={StaticResource StringNotEmptyConverter}}" />
+
+        <!--Vädekort-->
+        <Frame Padding="20" BackgroundColor="#f0f0f0" CornerRadius="10" HasShadow="True" IsVisible="{Binding CurrentWeather}">
+            <StackLayout HorizontalOptions="Center" Spacing="10">
+                <Label Text="{Binding CurrentWeather.City}" FontSize="24" FontAttributes="Bold" HorizontalOptions="Center" />
+                <Label Text="{Binding CurrentWeather.Temperature, StringFormat='{0} °C'}" FontSize="48" TextColor="#0288D1"
+                       HorizontalOptions="Center"/>
+                <Label Text="{Binding CurrentWeather.Description}" FontSize="18"   FontAttributes="Italic"
+                       TextColor="#555" HorizontalOptions="Center" />
+
+                <Image Source="{Binding CurrentWeather.Icon, Converter={StaticResource WeatherIconConverter}}" HeightRequest="80" />
+            </StackLayout>
+        </Frame>
+    </StackLayout>
+</ContentPage>
